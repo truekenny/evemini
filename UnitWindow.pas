@@ -1138,11 +1138,11 @@ begin
 
       try
         // Big icon from window
-        HIco := SendMessage(hWindow, WM_GETICON, ICON_BIG, 0);
+        HIco := HICON(SendMessage(hWindow, WM_GETICON, ICON_BIG, 0));
 
         // Small icon from window
         if HIco = 0 then
-          HIco := SendMessage(hWindow, WM_GETICON, ICON_SMALL2, 0);
+          HIco := HICON(SendMessage(hWindow, WM_GETICON, ICON_SMALL2, 0));
 
         // Icon from exe-file
         if HIco = 0 then

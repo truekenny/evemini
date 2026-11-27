@@ -248,7 +248,7 @@ end;
 
 function TPopupWnd.GetHMenu: HMENU;
 begin
-  Result := SendMessage(FHandle, MN_GETHMENU, 0, 0);
+  Result := HMENU(SendMessage(FHandle, MN_GETHMENU, 0, 0));
 end;
 
 { TPopupWndList }
