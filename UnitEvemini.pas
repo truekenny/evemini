@@ -30,7 +30,7 @@ uses
 
 const
   WM_ICONTRAY = WM_USER + 1;
-  CURRENT_RELEASE = 'Release #14';
+  CURRENT_RELEASE = 'Release #15';
 
 type
   TFormEvemini = class(TForm)
