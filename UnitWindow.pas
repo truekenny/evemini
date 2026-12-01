@@ -452,11 +452,16 @@ end;
 // Global
 function SearchMaskEnumWindowsProc(hWindow: HWND; _windowIndex: Cardinal)
   : Bool; stdcall;
+const
+  DELIMITER = '|';
 var
   titleLength: Integer;
   titleChars: PChar;
   title, subWindowName: String;
   visibleWindow: Boolean;
+
+  Parts: TArray<String>;
+  Part: String;
 begin
   Result := True;
 
@@ -468,16 +473,21 @@ begin
 
     titleLength := GetWindowText(hWindow, titleChars, MEM_SIZE - 10);
     title := titleChars;
-    subWindowName := Copy(FormWindow[_windowIndex].windowName, 2);
-
-    if (titleLength > 0) and (Pos('Evemini', title) = 0) and (visibleWindow) and
-      (Pos(subWindowName, title) <> 0) then
-    begin
-      Result := False;
-      FormWindow[_windowIndex].getHandlerResult := hWindow;
-    end;
-
     FreeMem(titleChars, MEM_SIZE);
+
+    if titleLength <= 0 then Exit;
+
+    subWindowName := Copy(FormWindow[_windowIndex].windowName, 2);
+    Parts := subWindowName.Split([DELIMITER]);
+
+    for Part in Parts do begin
+      if (Pos('Evemini', title) = 0) and (visibleWindow) and
+        (Pos(Part, title) <> 0) then
+      begin
+        Result := False;
+        FormWindow[_windowIndex].getHandlerResult := hWindow;
+      end;
+    end;
   except
     on E: Exception do
       ShowMessage(E.ClassName + ' (search): ' + E.Message + #13 + E.StackTrace +
